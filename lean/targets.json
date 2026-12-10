@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052527-1B10-WongBravyiGossetLiuPhaseShiftedOddSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a connected simple graph with $n=|V|\\ge 2$ and let $0\\le s<1$. Choose an arbitrary angle $\\theta_{p,q}\\in[0,2\\pi)$ independently on each undirected edge $\\{p,q\\}\\in E$. Define the phase-shifted EPR-like Hamiltonian on $(\\mathbb{C}^{2})^{\\otimes n}$.\n\n$$\n\\begin{aligned}\n h(z) &= |00\\rangle\\langle 00| + z\\,|11\\rangle\\langle 00|\n        + \\overline{z}\\,|00\\rangle\\langle 11| + |z|^2\\,|11\\rangle\\langle 11|,\\\\\n H_s(\\theta) &= -\\sum_{\\{p,q\\}\\in E} h_{p,q}\\bigl(s e^{i\\theta_{p,q}}\\bigr).\n\\end{aligned}\n$$\n\nHere $h_{p,q}(z)$ acts by $h(z)$ on qubits $p,q$ and by the identity on every other qubit. Let $\\mathcal{H}_{\\mathrm{odd}}$ be the span of the computational basis vectors $|x\\rangle$ for which $x\\in\\{0,1\\}^{V}$ has an odd number of ones. The interaction preserves this subspace.\n\nDoes the equality $\\lambda_2(H_s(\\theta))=\\lambda_{\\min}(H_s(\\theta)|_{\\mathcal{H}_{\\mathrm{odd}}})$ hold for every such $G$, $s$, and $\\theta$? Here $\\lambda_2$ is the second smallest eigenvalue, counted with multiplicity.",
+          "title": "The Phase-Shifted Extension of Wong–Bravyi–Gosset–Liu Conjecture 2 on Odd-Weight Eigenvalues",
+          "value": "The question asks whether the odd-weight sector determines the second eigenvalue even on graphs with cycles, where the spectrum can depend on the edge phases."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是连通简单图，$n=|V|\\ge 2$，且 $0\\le s<1$。在每条无向边 $\\{p,q\\}\\in E$ 上独立任选相位角 $\\theta_{p,q}\\in[0,2\\pi)$。在 $(\\mathbb{C}^{2})^{\\otimes n}$ 上定义带相移的 EPR 型哈密顿量。\n\n$$\n\\begin{aligned}\n h(z) &= |00\\rangle\\langle 00| + z\\,|11\\rangle\\langle 00|\n        + \\overline{z}\\,|00\\rangle\\langle 11| + |z|^2\\,|11\\rangle\\langle 11|,\\\\\n H_s(\\theta) &= -\\sum_{\\{p,q\\}\\in E} h_{p,q}\\bigl(s e^{i\\theta_{p,q}}\\bigr).\n\\end{aligned}\n$$\n\n其中 $h_{p,q}(z)$ 在量子比特 $p,q$ 上作用为 $h(z)$，在其余比特上作用为恒等算子。设 $\\mathcal{H}_{\\mathrm{odd}}$ 是由计算基向量 $|x\\rangle$ 张成的奇权子空间，其中 $x\\in\\{0,1\\}^{V}$ 所含的 $1$ 的个数为奇数。相互作用保持该子空间。\n\n是否对每个这样的 $G$、$s$ 和 $\\theta$ 都有 $\\lambda_2(H_s(\\theta))=\\lambda_{\\min}(H_s(\\theta)|_{\\mathcal{H}_{\\mathrm{odd}}})$？这里 $\\lambda_2$ 是按重数计数的第二小本征值。",
+          "title": "Wong、Bravyi、Gosset 与 Liu 猜想 2 的相移推广：EPR 型哈密顿量的奇权本征值",
+          "value": "这个问题考察在有环、且谱可能随边相位变化的图上，奇权子空间能否仍决定第二小本征值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Wong",
+          "Sergey Bravyi",
+          "David Gosset",
+          "Yinchen Liu"
+        ],
+        "locator": "arXiv:2602.03605v1, §5.6, p. 26, Eq. (77) and the open question immediately before Numerical Study 3, specifically the extension of Conjecture 2 from §5.5, p. 24. The odd-weight subspace is described in §5.5, p. 23.",
+        "path": "README.md",
+        "prior_credit": "Wong, Bravyi, Gosset, and Liu pose the extension in §5.6. The TrureTuring project refutes the unrestricted parity equality in the cited fixed Lean declaration. Its four-cycle at s = 3/5 has phase π on a single edge and a full-space second eigenvalue strictly below the minimum on the odd-weight subspace.",
+        "revision": "4def332e4df522db7532ffd94e74eb53c64a421f",
+        "sha256": "f5fec800ce8e5039d20476b00816c0c1d34945ae57f9f321c4d1946d6ffc2a4b"
+      },
+      "state": "preparing",
+      "target_digest": "f00572b7e169b3053fb7537654d618ea92888c190698f57ee9c6a1a70a948ccd"
+    }
+  }
 }
