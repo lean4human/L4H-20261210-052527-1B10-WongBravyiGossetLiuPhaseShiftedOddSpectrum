@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a connected simple graph with $n=|V|\\ge 2$ and let $0\\le s<1$.",
+      "id": "graph-and-parameter",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ G : SimpleGraph (Fin n), ∀ _ : DecidableRel G.Adj, G.Connected →\n    ∀ s : ℝ, 0 ≤ s → s < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": " h(z) &= |00\\rangle\\langle 00| + z\\,|11\\rangle\\langle 00|\n        + \\overline{z}\\,|00\\rangle\\langle 11| + |z|^2\\,|11\\rangle\\langle 11|,\\\\",
+      "id": "two-qubit-interaction",
+      "lean_fragment": "  if ∀ k, k ≠ p → k ≠ q → y k = x k then\n    (if x p = 0 ∧ x q = 0 ∧ y p = 0 ∧ y q = 0 then 1 else 0) +\n    (if x p = 0 ∧ x q = 0 ∧ y p = 1 ∧ y q = 1 then z else 0) +\n    (if x p = 1 ∧ x q = 1 ∧ y p = 0 ∧ y q = 0 then (starRingEnd ℂ) z else 0) +\n    (if x p = 1 ∧ x q = 1 ∧ y p = 1 ∧ y q = 1 then ((Complex.normSq z : ℝ) : ℂ) else 0)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": " H_s(\\theta) &= -\\sum_{\\{p,q\\}\\in E} h_{p,q}\\bigl(s e^{i\\theta_{p,q}}\\bigr).",
+      "id": "phase-assignment-and-edge-sum",
+      "lean_fragment": "  -∑ p : Fin n, ∑ q : Fin n,\n    if p < q ∧ G.Adj p q then\n      PhaseShiftedEPR.hpq p q ((s : ℂ) * Complex.exp (((θ p q : ℝ) : ℂ) * Complex.I))\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each edge contributes one term. Lean indexes the vertices by $\\mathrm{Fin}\\,n$ and reads the angle for $\\{p,q\\}$ at the pair $p<q$. Real representatives give the same family as angles in $[0,2\\pi)$ because $e^{i\\theta}$ is $2\\pi$-periodic.",
+      "id": "phase-domain-representatives",
+      "lean_fragment": "∀ θ : Fin n → Fin n → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{H}_{\\mathrm{odd}}$ be the span of the computational basis vectors $|x\\rangle$ for which $x\\in\\{0,1\\}^{V}$ has an odd number of ones. The interaction preserves this subspace.",
+      "id": "odd-subspace",
+      "lean_fragment": "        (PhaseShiftedEPR.eigAsc ((PhaseShiftedEPR.H G s θ).submatrix\n          (Subtype.val : {x : (Fin n → Fin 2) // Odd ((Finset.univ.filter fun k => x k = 1).card)} →\n            (Fin n → Fin 2)) Subtype.val)).getD 0 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the equality $\\lambda_2(H_s(\\theta))=\\lambda_{\\min}(H_s(\\theta)|_{\\mathcal{H}_{\\mathrm{odd}}})$ hold for every such $G$, $s$, and $\\theta$? Here $\\lambda_2$ is the second smallest eigenvalue, counted with multiplicity.",
+      "id": "ordered-spectrum-and-equality",
+      "lean_fragment": "      (PhaseShiftedEPR.eigAsc (PhaseShiftedEPR.H G s θ)).getD 1 0 =\n        (PhaseShiftedEPR.eigAsc ((PhaseShiftedEPR.H G s θ).submatrix\n          (Subtype.val : {x : (Fin n → Fin 2) // Odd ((Finset.univ.filter fun k => x k = 1).card)} →\n            (Fin n → Fin 2)) Subtype.val)).getD 0 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4def332e4df522db7532ffd94e74eb53c64a421f",
+  "reading": {
+    "en": {
+      "contribution": "This target isolates the extension of Conjecture 2 asked in Section 5.6. It formalizes the local interaction, the full spectrum with multiplicities, and its comparison with the odd-weight restriction.",
+      "credit": "Benjamin Wong, Sergey Bravyi, David Gosset, and Yinchen Liu pose the extension in arXiv:2602.03605v1. The later cited refutation is credited to the TrureTuring project.",
+      "motivation": "Edge phases can change the spectrum on interaction graphs with cycles. The question asks whether the odd sector still determines the second eigenvalue under every allowed phase assignment.",
+      "statement": "Let $G=(V,E)$ be a connected simple graph with $n=|V|\\ge 2$ and let $0\\le s<1$. Choose an arbitrary angle $\\theta_{p,q}\\in[0,2\\pi)$ independently on each undirected edge $\\{p,q\\}\\in E$. Define the phase-shifted EPR-like Hamiltonian on $(\\mathbb{C}^{2})^{\\otimes n}$.\n\n$$\n\\begin{aligned}\n h(z) &= |00\\rangle\\langle 00| + z\\,|11\\rangle\\langle 00|\n        + \\overline{z}\\,|00\\rangle\\langle 11| + |z|^2\\,|11\\rangle\\langle 11|,\\\\\n H_s(\\theta) &= -\\sum_{\\{p,q\\}\\in E} h_{p,q}\\bigl(s e^{i\\theta_{p,q}}\\bigr).\n\\end{aligned}\n$$\n\nHere $h_{p,q}(z)$ acts by $h(z)$ on qubits $p,q$ and by the identity on every other qubit. Let $\\mathcal{H}_{\\mathrm{odd}}$ be the span of the computational basis vectors $|x\\rangle$ for which $x\\in\\{0,1\\}^{V}$ has an odd number of ones. The interaction preserves this subspace.\n\nDoes the equality $\\lambda_2(H_s(\\theta))=\\lambda_{\\min}(H_s(\\theta)|_{\\mathcal{H}_{\\mathrm{odd}}})$ hold for every such $G$, $s$, and $\\theta$? Here $\\lambda_2$ is the second smallest eigenvalue, counted with multiplicity.",
+      "title": "The Phase-Shifted Extension of Wong–Bravyi–Gosset–Liu Conjecture 2 on Odd-Weight Eigenvalues"
+    },
+    "zh": {
+      "contribution": "目标固定论文第 5.6 节合并提问中的猜想 2 推广，形式化局部相互作用、按重数排列的全空间谱和奇权限制的最小本征值。",
+      "credit": "Benjamin Wong、Sergey Bravyi、David Gosset 与 Yinchen Liu 在 arXiv:2602.03605v1 提出该推广。后来的固定 Lean 否证归于 TrureTuring 项目。",
+      "motivation": "有环的相互作用图允许边相位改变能谱。这个问题考察奇权子空间是否仍能对每种相位分配决定全空间的第二小本征值。",
+      "statement": "设 $G=(V,E)$ 是连通简单图，$n=|V|\\ge 2$，且 $0\\le s<1$。在每条无向边 $\\{p,q\\}\\in E$ 上独立任选相位角 $\\theta_{p,q}\\in[0,2\\pi)$。在 $(\\mathbb{C}^{2})^{\\otimes n}$ 上定义带相移的 EPR 型哈密顿量。\n\n$$\n\\begin{aligned}\n h(z) &= |00\\rangle\\langle 00| + z\\,|11\\rangle\\langle 00|\n        + \\overline{z}\\,|00\\rangle\\langle 11| + |z|^2\\,|11\\rangle\\langle 11|,\\\\\n H_s(\\theta) &= -\\sum_{\\{p,q\\}\\in E} h_{p,q}\\bigl(s e^{i\\theta_{p,q}}\\bigr).\n\\end{aligned}\n$$\n\n其中 $h_{p,q}(z)$ 在量子比特 $p,q$ 上作用为 $h(z)$，在其余比特上作用为恒等算子。设 $\\mathcal{H}_{\\mathrm{odd}}$ 是由计算基向量 $|x\\rangle$ 张成的奇权子空间，其中 $x\\in\\{0,1\\}^{V}$ 所含的 $1$ 的个数为奇数。相互作用保持该子空间。\n\n是否对每个这样的 $G$、$s$ 和 $\\theta$ 都有 $\\lambda_2(H_s(\\theta))=\\lambda_{\\min}(H_s(\\theta)|_{\\mathcal{H}_{\\mathrm{odd}}})$？这里 $\\lambda_2$ 是按重数计数的第二小本征值。",
+      "title": "Wong、Bravyi、Gosset 与 Liu 猜想 2 的相移推广：EPR 型哈密顿量的奇权本征值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052527-1B10-WongBravyiGossetLiuPhaseShiftedOddSpectrum",
+  "review_scope": {
+    "boundary_cases": "The hypotheses include n = 2 and s = 0. Section 5.6 defines Eq. (77) on the larger interval ending at 1, and the extended Conjecture 2 retains its original strict upper bound. Each phase has a representative in the half-open interval [0, 2π).",
+    "correspondence": {
+      "conclusion": "The universal proposition equates the full-space second smallest eigenvalue, counting multiplicities, with the minimum eigenvalue of the restriction to the odd sector.",
+      "correspondence": "The matrix coefficients, edge sum and parity restriction reproduce the operators on the paper’s tensor-product basis. Sorting the Hermitian eigenvalues with multiplicities and reading indices 1 and 0 gives the two quantities in the paper’s equality.",
+      "definitions": "The two-qubit operator is the outer product of |00⟩ + z|11⟩ with itself. Each edge operator is tensored with the identity off the edge. The odd sector is spanned by computational basis vectors with odd Hamming weight.",
+      "hypotheses": "The target ranges over connected simple finite graphs with at least two vertices and real parameters 0 ≤ s < 1. Each edge has an independent phase represented by a real angle modulo 2π.",
+      "reviewer": "site-review-q8FNerUhdkd1vQHwAMISPU1M655AkbDqQUHvELuVVX0",
+      "scope": "The four paper authors pose the phase-shifted parity question. The citation to the TrureTuring result records a later refutation of this quantified proposition.",
+      "source_statement": "The open question on printed page 26 after Eq. (77) asks whether Conjectures 1, 2 and 3 extend to the phase-shifted model. This target is the Conjecture 2 component, with its statement on printed page 24 and eigenvalue convention on pages 22 and 23."
+    },
+    "dependencies": "The target uses Mathlib for finite simple graphs, complex matrices, and Hermitian eigenvalues. The TrureTuring theorem is a separate proof dependency for the solution.",
+    "domains": "An enumeration of the finite vertex set identifies it with Fin n and the tensor-product basis with Fin n → Fin 2. Each upper-triangular adjacent pair independently carries a real angle.",
+    "nonvacuity": "The local coefficients give Hermitian matrices and preserve parity by changing weight by 0 or 2. The full and odd sector index types have sizes 2^n and 2^(n−1). Hence both requested spectral entries exist without reaching a default value.",
+    "preparer": "site-publication-4def332e4df522db7532ffd94e74eb53c64a421f",
+    "reviewer": "site-review-q8FNerUhdkd1vQHwAMISPU1M655AkbDqQUHvELuVVX0",
+    "source_sha256": "f5fec800ce8e5039d20476b00816c0c1d34945ae57f9f321c4d1946d6ffc2a4b",
+    "target_digest": "f00572b7e169b3053fb7537654d618ea92888c190698f57ee9c6a1a70a948ccd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Wong",
+      "Sergey Bravyi",
+      "David Gosset",
+      "Yinchen Liu"
+    ],
+    "locator": "arXiv:2602.03605v1, §5.6, p. 26, Eq. (77) and the open question immediately before Numerical Study 3, specifically the extension of Conjecture 2 from §5.5, p. 24. The odd-weight subspace is described in §5.5, p. 23.",
+    "path": "README.md",
+    "prior_credit": "Wong, Bravyi, Gosset, and Liu pose the extension in §5.6. The TrureTuring project refutes the unrestricted parity equality in the cited fixed Lean declaration. Its four-cycle at s = 3/5 has phase π on a single edge and a full-space second eigenvalue strictly below the minimum on the odd-weight subspace.",
+    "revision": "4def332e4df522db7532ffd94e74eb53c64a421f",
+    "sha256": "f5fec800ce8e5039d20476b00816c0c1d34945ae57f9f321c4d1946d6ffc2a4b"
+  },
+  "source_digest": "f5fec800ce8e5039d20476b00816c0c1d34945ae57f9f321c4d1946d6ffc2a4b",
+  "sources": {
+    "README.md": {
+      "sha256": "f5fec800ce8e5039d20476b00816c0c1d34945ae57f9f321c4d1946d6ffc2a4b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.InformationTheory.Hamming\nimport Mathlib.Data.List.GetD\nimport Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\nopen Matrix\n\n/-- The two-qubit interaction on p and q, tensored with identity on the other qubits. -/\nnoncomputable def PhaseShiftedEPR.hpq {n : ℕ} (p q : Fin n) (z : ℂ) :\n    Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ := fun y x =>\n  if ∀ k, k ≠ p → k ≠ q → y k = x k then\n    (if x p = 0 ∧ x q = 0 ∧ y p = 0 ∧ y q = 0 then 1 else 0) +\n    (if x p = 0 ∧ x q = 0 ∧ y p = 1 ∧ y q = 1 then z else 0) +\n    (if x p = 1 ∧ x q = 1 ∧ y p = 0 ∧ y q = 0 then (starRingEnd ℂ) z else 0) +\n    (if x p = 1 ∧ x q = 1 ∧ y p = 1 ∧ y q = 1 then ((Complex.normSq z : ℝ) : ℂ) else 0)\n  else 0\n\n/-- Equation (77), summing each undirected edge once and using real representatives of the angles. -/\nnoncomputable def PhaseShiftedEPR.H {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (s : ℝ) (θ : Fin n → Fin n → ℝ) : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  -∑ p : Fin n, ∑ q : Fin n,\n    if p < q ∧ G.Adj p q then\n      PhaseShiftedEPR.hpq p q ((s : ℂ) * Complex.exp (((θ p q : ℝ) : ℂ) * Complex.I))\n    else 0\n\n/-- Hermitian eigenvalues in increasing order with multiplicity. The other branch is empty. -/\nnoncomputable def PhaseShiftedEPR.eigAsc {ι : Type} [Fintype ι] [DecidableEq ι]\n    (M : Matrix ι ι ℂ) : List ℝ :=\n  if h : M.IsHermitian then (Finset.univ.val.map h.eigenvalues).sort (· ≤ ·) else []\n\n/-- The parity equality from Conjecture 2 for every choice of edge phases in equation (77). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∀ G : SimpleGraph (Fin n), ∀ _ : DecidableRel G.Adj, G.Connected →\n    ∀ s : ℝ, 0 ≤ s → s < 1 → ∀ θ : Fin n → Fin n → ℝ,\n      (PhaseShiftedEPR.eigAsc (PhaseShiftedEPR.H G s θ)).getD 1 0 =\n        (PhaseShiftedEPR.eigAsc ((PhaseShiftedEPR.H G s θ).submatrix\n          (Subtype.val : {x : (Fin n → Fin 2) // Odd ((Finset.univ.filter fun k => x k = 1).card)} →\n            (Fin n → Fin 2)) Subtype.val)).getD 0 0\n",
+    "state": "preparing",
+    "target_digest": "f00572b7e169b3053fb7537654d618ea92888c190698f57ee9c6a1a70a948ccd"
+  },
+  "target_id": "proposition"
+}

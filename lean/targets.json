@@ -24,6 +24,30 @@
           "value": "这个问题考察在有环、且谱可能随边相位变化的图上，奇权子空间能否仍决定第二小本征值。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypotheses include n = 2 and s = 0. Section 5.6 defines Eq. (77) on the larger interval ending at 1, and the extended Conjecture 2 retains its original strict upper bound. Each phase has a representative in the half-open interval [0, 2π).",
+        "correspondence": {
+          "conclusion": "The universal proposition equates the full-space second smallest eigenvalue, counting multiplicities, with the minimum eigenvalue of the restriction to the odd sector.",
+          "correspondence": "The matrix coefficients, edge sum and parity restriction reproduce the operators on the paper’s tensor-product basis. Sorting the Hermitian eigenvalues with multiplicities and reading indices 1 and 0 gives the two quantities in the paper’s equality.",
+          "definitions": "The two-qubit operator is the outer product of |00⟩ + z|11⟩ with itself. Each edge operator is tensored with the identity off the edge. The odd sector is spanned by computational basis vectors with odd Hamming weight.",
+          "hypotheses": "The target ranges over connected simple finite graphs with at least two vertices and real parameters 0 ≤ s < 1. Each edge has an independent phase represented by a real angle modulo 2π.",
+          "reviewer": "site-review-q8FNerUhdkd1vQHwAMISPU1M655AkbDqQUHvELuVVX0",
+          "scope": "The four paper authors pose the phase-shifted parity question. The citation to the TrureTuring result records a later refutation of this quantified proposition.",
+          "source_statement": "The open question on printed page 26 after Eq. (77) asks whether Conjectures 1, 2 and 3 extend to the phase-shifted model. This target is the Conjecture 2 component, with its statement on printed page 24 and eigenvalue convention on pages 22 and 23."
+        },
+        "dependencies": "The target uses Mathlib for finite simple graphs, complex matrices, and Hermitian eigenvalues. The TrureTuring theorem is a separate proof dependency for the solution.",
+        "domains": "An enumeration of the finite vertex set identifies it with Fin n and the tensor-product basis with Fin n → Fin 2. Each upper-triangular adjacent pair independently carries a real angle.",
+        "evidence": {
+          "audit_sha256": "38e36a6cb18054754000e1a5fa2de7e3406710d1720d7dfa8aabfa9930dfbc68",
+          "owner_pull_request": 1,
+          "proposal_sha256": "599b71f09d0b2a94c1272ab5dcbb722812f26c553ada04eb97624005fb71e434"
+        },
+        "nonvacuity": "The local coefficients give Hermitian matrices and preserve parity by changing weight by 0 or 2. The full and odd sector index types have sizes 2^n and 2^(n−1). Hence both requested spectral entries exist without reaching a default value.",
+        "preparer": "site-publication-4def332e4df522db7532ffd94e74eb53c64a421f",
+        "reviewer": "site-review-q8FNerUhdkd1vQHwAMISPU1M655AkbDqQUHvELuVVX0",
+        "source_sha256": "f5fec800ce8e5039d20476b00816c0c1d34945ae57f9f321c4d1946d6ffc2a4b",
+        "target_digest": "f00572b7e169b3053fb7537654d618ea92888c190698f57ee9c6a1a70a948ccd"
+      },
       "source": {
         "authors": [
           "Benjamin Wong",
@@ -37,7 +61,7 @@
         "revision": "4def332e4df522db7532ffd94e74eb53c64a421f",
         "sha256": "f5fec800ce8e5039d20476b00816c0c1d34945ae57f9f321c4d1946d6ffc2a4b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f00572b7e169b3053fb7537654d618ea92888c190698f57ee9c6a1a70a948ccd"
     }
   }

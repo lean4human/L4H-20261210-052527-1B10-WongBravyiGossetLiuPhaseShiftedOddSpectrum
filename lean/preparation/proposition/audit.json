@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph with two vertices and one edge is permitted. The parameter s includes zero and has strict upper bound 1, as in Conjecture 2.",
+      "clause": "graph-and-parameter",
+      "conclusion": "For every graph and s satisfying these antecedents, the proposition requires the spectral equality for every independent edge phase assignment.",
+      "definitions": "Enumerating a finite vertex set identifies it with Fin n. SimpleGraph supplies symmetric adjacency without loops and describes a set of undirected edges.",
+      "dependencies": "Mathlib supplies the simple graph carrier, graph connectivity, and finite vertex enumeration. DecidableRel implements edge selection and is available on this finite domain.",
+      "hypotheses": "The antecedents 2 ≤ n, G.Connected, 0 ≤ s, and s < 1 implement the hypotheses stated in Conjecture 2 on page 24.",
+      "nonvacuity": "The connected graph on two vertices with one edge and s = 0 is an admissible input, so the graph and parameter hypotheses admit a concrete instance.",
+      "quantifiers": "The quantifiers range universally over natural n, simple graphs on Fin n, adjacency decisions, and real s, as constrained by the ensuing hypotheses.",
+      "scope_and_credit": "The graph and parameter conditions belong to Wong, Bravyi, Gosset, and Liu’s Conjecture 2 on page 24 and carry over to its phase-shifted version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At z = 0 only the 00 diagonal term survives. The same coefficient formula applies when there are exactly two qubits and the test on other sites is empty.",
+      "clause": "two-qubit-interaction",
+      "conclusion": "The resulting operator is the outer product of the vector |00⟩ + z|11⟩ with itself on the two edge qubits and the identity on the remaining qubits.",
+      "definitions": "The matrix uses row y and column x. Its four edge entries at (00,00), (11,00), (00,11), and (11,11) are 1, z, conjugate z, and the squared modulus of z.",
+      "dependencies": "Complex conjugation is represented by starRingEnd and squared modulus by Complex.normSq. The off-edge coordinate equality encodes the identity tensor factor.",
+      "hypotheses": "The edge indices are distinct because the outer sum selects p < q with graph adjacency. All off-edge bits must agree for a nonzero coefficient.",
+      "nonvacuity": "The 00 diagonal coefficient is always one for agreeing outside bits, and the other diagonal and off-diagonal entries are defined for every complex z.",
+      "quantifiers": "For each edge and complex z, the matrix formula ranges over all pairs of computational basis vectors x and y and checks every site outside the edge.",
+      "scope_and_credit": "The coefficients are the two-qubit definition immediately preceding Eq. (77) on page 26. The tensor extension is the convention established with Eq. (63) on page 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The representative interval includes zero and excludes 2π. A zero phase gives the unshifted edge coefficient and at s = 0 the matrices are independent of the phases.",
+      "clause": "phase-assignment-and-edge-sum",
+      "conclusion": "The summed operator is exactly H_s(θ) of Eq. (77). Reducing the real angle on each edge modulo 2π leaves every term and hence the full matrix unchanged.",
+      "definitions": "The double sum selects one ordered representative p < q per undirected edge and multiplies the local operator by the overall negative sign through the negated sum.",
+      "dependencies": "The argument uses complex exponential periodicity, comparison on Fin n, and adjacency in a finite simple graph. Unused real values introduce no further conditions.",
+      "hypotheses": "The only selection condition inside the sum is p < q with G.Adj p q. Complex.exp takes the edge angle times the imaginary unit and its value is multiplied by s.",
+      "nonvacuity": "Every set of paper angles extends to a real function on pairs by filling unused entries with zero. Conversely each real assignment has an edgewise representative in the paper’s interval.",
+      "quantifiers": "The function θ can prescribe an independent real value at each upper-triangular adjacent pair. Its values at other pairs are ignored by the sum.",
+      "scope_and_credit": "Equation (77) and the edge-dependent angle convention come from Section 5.6, page 26, of the four authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The angles zero and 2π give the same coefficient. The paper chooses zero for that residue class and leaves the right endpoint outside the representative interval.",
+      "clause": "phase-domain-representatives",
+      "conclusion": "Each paper assignment yields a target matrix and each target matrix equals a paper matrix for some edgewise reduced assignment. This proves equivalence of the two universal assertions.",
+      "definitions": "The vertex numbering transfers each unordered edge to its unique ordered representative. The angle enters the matrix through exp of its product with the imaginary unit.",
+      "dependencies": "The equivalence uses the 2π periodicity of the complex exponential on imaginary arguments and the ability to enumerate every edge exactly once.",
+      "hypotheses": "The paper’s angle condition picks a representative in a half-open interval on each edge. The target’s real angles satisfy the same effective condition after reduction modulo 2π.",
+      "nonvacuity": "The zero assignment is admissible and, independently, any edge can receive any value in the paper’s interval. Filling non-edge and lower-triangular entries extends every paper assignment.",
+      "quantifiers": "The target quantifies over all real functions on vertex pairs. On the upper-triangular adjacency domain this ranges over all independent edge angle assignments.",
+      "scope_and_credit": "The paper specifies arbitrary edge-dependent angles on page 26. Real representatives and the choice p < q are the corresponding formal representation conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the odd basis has the two strings 01 and 10. A diagonal interaction at s = 0 still preserves the sector and its spectral minimum is defined.",
+      "clause": "odd-subspace",
+      "conclusion": "The selected principal submatrix is the matrix of the invariant odd-weight restriction in its computational basis. Its least eigenvalue is the right-hand quantity.",
+      "definitions": "Filtering Finset.univ counts the one bits. The same subtype inclusion is used for both row and column indices in Matrix.submatrix.",
+      "dependencies": "The argument uses the bit count and principal submatrix construction. Restricting a Hermitian matrix to the same row and column indices preserves Hermiticity.",
+      "hypotheses": "Every nonzero local coefficient preserves all bits off the edge and either preserves the edge bits or changes 00 to 11 or 11 to 00, so it preserves weight parity.",
+      "nonvacuity": "Flipping a fixed bit pairs even and odd strings. The odd sector therefore has 2^(n−1) basis vectors and is nonempty for every allowed n.",
+      "quantifiers": "The subtype ranges over all n-bit computational basis vectors and selects precisely those whose count of coordinates taking the value 1 is odd.",
+      "scope_and_credit": "The odd-weight eigenspace of the global parity operator is described in Section 5.5, page 23. The local coefficients on page 26 preserve that same sector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest allowed n there are four full-space entries and two odd-space entries. Repeated eigenvalues and s = 0 use the same ordering and indices.",
+      "clause": "ordered-spectrum-and-equality",
+      "conclusion": "The left side selects the second full-space eigenvalue including multiplicity and the right side selects the first eigenvalue of the odd restriction. The relation tested is equality.",
+      "definitions": "eigAsc maps the complete finite eigenvalue index multiset and sorts it in nondecreasing order, retaining repeated values. List positions 1 and 0 are zero based.",
+      "dependencies": "Mathlib supplies the spectral theorem’s Hermitian eigenvalues. The target uses their index multiset rather than a value set and List.getD preserves the selected in-range value.",
+      "hypotheses": "The local operator is Hermitian and the signed sum remains Hermitian. The principal submatrix on the odd basis is also Hermitian and both sector sizes ensure the requested indices exist.",
+      "nonvacuity": "The full eigenvalue list has 2^n entries and the odd restriction has 2^(n−1). Thus neither the non-Hermitian empty list nor the default zero for an out-of-range index affects the assertion.",
+      "quantifiers": "The equality is asserted for every admissible n, graph, s, and independent phase assignment. The proposition supports resolving the question in either logical direction.",
+      "scope_and_credit": "The equality extends the authors’ Conjecture 2, with the convention on pages 22 and 23. The cited TrureTuring theorem separately refutes the full phase-shifted assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "599b71f09d0b2a94c1272ab5dcbb722812f26c553ada04eb97624005fb71e434",
+  "repository": "lean4human/L4H-20261210-052527-1B10-WongBravyiGossetLiuPhaseShiftedOddSpectrum",
+  "reviewer_operation": "site-review-q8FNerUhdkd1vQHwAMISPU1M655AkbDqQUHvELuVVX0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed pages 22 and 23 fix the eigenvalue order with multiplicity and the parity sectors. Conjecture 2 on page 24 supplies the graph, size, parameter range, and the equality. Page 26 and Eq. (77) change the local interaction by an arbitrary phase on every edge. The real phase representatives in Lean give the same matrices as the paper’s half-open interval. The six clauses account for the complete Conjecture 2 extension singled out from the joint question.",
+  "source_digest": "f5fec800ce8e5039d20476b00816c0c1d34945ae57f9f321c4d1946d6ffc2a4b",
+  "target_id": "proposition"
+}
